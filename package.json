@@ -1,0 +1,40 @@
+{
+  "name": "gift-eth",
+  "version": "1.0.0",
+  "description": "Sends eth as a gift on-chain with a custom message",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "prod": "node dist/src/index.js",
+    "build": "rimraf dist && tsc",
+    "lint": "torus-scripts lint --fix",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaitanyapotti/gift-eth.git"
+  },
+  "keywords": [],
+  "author": "Chaitanya Potti",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/chaitanyapotti/gift-eth/issues"
+  },
+  "homepage": "https://github.com/chaitanyapotti/gift-eth#readme",
+  "dependencies": {
+    "axios": "^1.13.4",
+    "dotenv": "^16.4.5",
+    "inquirer": "^13.2.2",
+    "viem": "^2.45.1"
+  },
+  "devDependencies": {
+    "@toruslabs/eslint-config-typescript": "^5.0.0",
+    "@toruslabs/torus-scripts": "^8.0.0",
+    "@types/inquirer": "^9.0.9",
+    "@types/node": "^25.2.0",
+    "eslint": "^9.39.2",
+    "rimraf": "^6.1.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
