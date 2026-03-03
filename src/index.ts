@@ -2,7 +2,7 @@ import "dotenv/config";
 
 import axios from "axios";
 import inquirer from "inquirer";
-import { type Address, createPublicClient, createWalletClient, http, parseEther, stringToHex } from "viem";
+import { type Address, createPublicClient, createWalletClient, http, isAddress, parseEther, stringToHex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { mainnet } from "viem/chains";
 
@@ -138,14 +138,16 @@ async function main() {
     }
 
     // Get inputs from CLI
-    const answers = await inquirer.prompt<{ email: string; message: string; amount: string }>([
+    const answers = await inquirer.prompt<{ emailOrAddress: string; message: string; amount: string }>([
       {
         type: "input",
-        name: "email",
-        message: "Enter recipient email address:",
+        name: "emailOrAddress",
+        message: "Enter recipient email or Ethereum address:",
         validate: (input: string) => {
+          const trimmed = input.trim();
+          if (isAddress(trimmed)) return true;
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          return emailRegex.test(input) || "Please enter a valid email address";
+          return emailRegex.test(trimmed) || "Please enter a valid email or Ethereum address (0x...)";
         },
       },
       {
@@ -171,12 +173,19 @@ async function main() {
       },
     ]);
 
-    const { email, message, amount } = answers;
+    const { emailOrAddress, message, amount } = answers;
+    const input = emailOrAddress.trim();
 
-    // Lookup Ethereum address from email
-    console.log(`\n🔍 Looking up Ethereum address for ${email}...`);
-    const recipientAddress = await lookupAddressFromEmail(email);
-    console.log(`✅ Found address: ${recipientAddress}`);
+    // Use address directly if provided; otherwise lookup from email
+    let recipientAddress: string;
+    if (isAddress(input)) {
+      recipientAddress = input;
+      console.log(`\n✅ Using address: ${recipientAddress}`);
+    } else {
+      console.log(`\n🔍 Looking up Ethereum address for ${input}...`);
+      recipientAddress = await lookupAddressFromEmail(input);
+      console.log(`✅ Found address: ${recipientAddress}`);
+    }
 
     // Send transaction
     await sendEthWithMessage(formattedPrivateKey, recipientAddress as Address, message, amount);
