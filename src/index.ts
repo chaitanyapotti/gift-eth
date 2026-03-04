@@ -59,9 +59,9 @@ async function sendEthWithMessage(privateKey: `0x${string}`, toAddress: Address,
     const account = privateKeyToAccount(privateKey);
 
     // Get Infura project ID from environment
-    const infuraProjectId = process.env.YOUR_INFURA_PROJECT_ID;
+    const infuraProjectId = process.env.INFURA_KEY;
     if (!infuraProjectId) {
-      throw new Error("YOUR_INFURA_PROJECT_ID is not set in .env file");
+      throw new Error("INFURA_KEY is not set in .env file");
     }
 
     const rpcUrl = `https://mainnet.infura.io/v3/${infuraProjectId}`;
